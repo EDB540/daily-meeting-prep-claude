@@ -1,0 +1,27 @@
+name: Daily Meeting Prep
+
+on:
+  schedule:
+    - cron: "30 6 * * 1-5"
+  workflow_dispatch:
+
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - name: Run meeting prep
+        run: python run.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          AGENT_ID: ${{ secrets.MEETING_PREP_AGENT_ID }}
+          ENV_ID: ${{ secrets.MEETING_PREP_ENV_ID }}
+          VAULT_ID: ${{ secrets.MEETING_PREP_VAULT_ID }}
